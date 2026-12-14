@@ -155,6 +155,22 @@ const COMMANDS = {
     },
   },
 
+  answer: {
+    about: "ответить на загадку, если найдёшь её",
+    run(args, shell) {
+      if (args.length === 0) throw new ShellError("напиши ответ после команды: answer слово");
+      const answer = args.join(" ").toLowerCase();
+      if (!RIDDLE_ANSWERS.includes(answer)) {
+        throw new ShellError("из глубины поднялись пузыри. Кажется, это значит «нет»");
+      }
+
+      shell.fs.find("/sea/deep").children.set("treasure.txt", { type: "file", content: TREASURE });
+      return {
+        lines: toLines("Кракен доволен и поднимает со дна сундук.\nОткрой его: cat /sea/deep/treasure.txt", "good"),
+      };
+    },
+  },
+
   gull: {
     about: "чайка повторит за тобой (gull привет)",
     run(args) {

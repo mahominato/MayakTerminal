@@ -40,7 +40,7 @@ a   b
 ## Команды
 
 - Основные: `help`, `ls`, `cd`, `pwd`, `cat`, `mkdir`, `touch`, `echo`, `clear`, `history`
-- Для характера: `light`, `gull`, `fortune`, `joke`, `coffee`, `horn`, `theme`
+- Для характера: `light`, `answer`, `gull`, `fortune`, `joke`, `coffee`, `horn`, `theme`
 - Клавиши: стрелки вверх и вниз — история, Tab — дополнить, Ctrl+L — очистить экран
 
 Есть и команды, о которых `help` молчит.

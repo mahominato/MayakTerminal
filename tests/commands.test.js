@@ -88,3 +88,14 @@ test("квест проходится от начала до конца", () => 
   assert.equal(execute("light 7 23 41", shell).effect.type, "lamp");
   assert.match(run(shell, "cat /home/letter.txt"), /Чайка-2/);
 });
+
+test("загадка кракена: сокровище появляется только после верного ответа", () => {
+  const shell = makeShell();
+  assert.match(run(shell, "cat /sea/deep/.kraken"), /Кто я/);
+  assert.match(run(shell, "answer"), /напиши ответ/);
+  assert.match(run(shell, "answer чайка"), /нет/);
+  assert.match(run(shell, "cat /sea/deep/treasure.txt"), /нет такого/);
+  assert.match(run(shell, "answer .."), /Кракен доволен/);
+  assert.match(run(shell, "cat /sea/deep/treasure.txt"), /СУНДУК/);
+  assert.match(run(makeShell(), "answer Две точки"), /Кракен доволен/);
+});
