@@ -1,0 +1,9 @@
+{
+  "name": "mayak-terminal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Терминал маяка: учебный терминал с виртуальной файловой системой",
+  "scripts": {
+    "test": "node --test"
+  }
+}
