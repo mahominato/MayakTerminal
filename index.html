@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Терминал маяка</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="night">
+  <!-- Картинка на фоне. Луч появляется, когда лампа зажжена. -->
+  <div class="scene" aria-hidden="true">
+    <div class="beam"></div>
+    <svg class="tower" viewBox="0 0 120 300">
+      <path class="stone" d="M38 92h44l14 208H24z"/>
+      <path class="stripe" d="M35.4 130h49.2l2.6 38H33zM30.3 206h59.4l2.6 38H28z"/>
+      <path class="stone" d="M28 82h64v10H28zM42 40h36v6H42zM46 40l14-18 14 18z"/>
+      <path class="lamp" d="M46 46h28v36H46z"/>
+    </svg>
+  </div>
+
+  <main id="terminal">
+    <h1 class="visually-hidden">Терминал маяка</h1>
+    <div id="output" role="log"></div>
+    <form id="form" hidden>
+      <label id="prompt" for="input"></label>
+      <input id="input" type="text" autocomplete="off" autocapitalize="off"
+             autocorrect="off" spellcheck="false">
+    </form>
+  </main>
+
+  <!-- Порядок важен: каждый файл пользуется предыдущими. -->
+  <script src="src/parser.js"></script>
+  <script src="src/filesystem.js"></script>
+  <script src="src/history.js"></script>
+  <script src="src/completion.js"></script>
+  <script src="src/world.js"></script>
+  <script src="src/commands.js"></script>
+  <script src="src/screen.js"></script>
+</body>
+</html>

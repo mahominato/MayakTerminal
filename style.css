@@ -1,0 +1,122 @@
+/* Цвета темы. Команда theme меняет атрибут data-theme у body. */
+body {
+  --bg: #0c1820;
+  --text: #cfdcd9;
+  --muted: #8199a0;
+  --accent: #ffc05c;
+  --dir: #7cc4d6;
+  --error: #ff9180;
+  --stone: #1b2f3a;
+  --stripe: #152631;
+  --lamp: #ffc05c;
+  color-scheme: dark;
+}
+body[data-theme="dawn"] {
+  --bg: #e6ecee;
+  --text: #1d2f38;
+  --muted: #52666e;
+  --accent: #864700;
+  --dir: #0b5d77;
+  --error: #a3241a;
+  --stone: #cbd6da;
+  --stripe: #b9c7cc;
+  --lamp: #ffb020;
+  color-scheme: light;
+}
+body[data-theme="retro"] {
+  --bg: #0b120c;
+  --text: #8fdc8a;
+  --muted: #5f9a5d;
+  --accent: #d4f5a0;
+  --dir: #b9f0d0;
+  --error: #f0b35f;
+  --stone: #142417;
+  --stripe: #101d13;
+  --lamp: #d4f5a0;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.5 "Cascadia Mono", Consolas, "SF Mono", Menlo, "DejaVu Sans Mono", monospace;
+}
+
+#terminal {
+  position: relative; /* текст выше картинки */
+  min-height: 100vh;
+  max-width: 900px;
+  padding: 24px clamp(16px, 4vw, 48px) 48px;
+}
+
+.line {
+  min-height: 1.5em; /* пустая строка тоже занимает место */
+  white-space: pre-wrap; /* сохраняем пробелы, но переносим длинное */
+  overflow-wrap: anywhere;
+}
+.line.muted, .line.command { color: var(--muted); }
+.line.dir { color: var(--dir); }
+.line.error { color: var(--error); }
+.line.good { color: var(--accent); }
+
+#form { display: flex; flex-wrap: wrap; gap: 0 1ch; }
+#form[hidden] { display: none; }
+#prompt { color: var(--accent); overflow-wrap: anywhere; }
+#input {
+  flex: 1 1 12ch;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0; /* фокус виден по курсору, другого поля на странице нет */
+  background: none;
+  color: inherit;
+  font: inherit;
+  caret-color: var(--accent);
+}
+
+/* Маяк на фоне */
+.scene { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
+.tower { position: absolute; right: 4vw; bottom: 0; height: 300px; width: 120px; }
+.stone { fill: var(--stone); }
+.stripe { fill: var(--stripe); }
+.lamp { fill: var(--bg); transition: fill 1.2s; }
+
+/* Луч: клин, который начинается в лампе и качается влево-вправо. */
+.beam {
+  position: absolute;
+  right: calc(4vw + 60px);
+  bottom: 236px;
+  width: 150vw;
+  height: 60vh;
+  margin-bottom: -30vh;
+  background: linear-gradient(to left, var(--lamp), transparent 75%);
+  clip-path: polygon(100% 50%, 0 0, 0 100%);
+  transform-origin: 100% 50%;
+  transform: rotate(8deg);
+  opacity: 0;
+  transition: opacity 1.8s;
+}
+.lit .lamp { fill: var(--lamp); }
+body[data-theme="dawn"].lit .beam { opacity: 0.4; }
+.lit .beam { opacity: 0.16; animation: sweep 14s ease-in-out infinite alternate; }
+@keyframes sweep {
+  from { transform: rotate(8deg); }
+  to { transform: rotate(52deg); }
+}
+
+@media (max-width: 700px) {
+  .tower { opacity: 0.5; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lit .beam { animation: none; }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

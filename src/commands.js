@@ -162,7 +162,7 @@ const COMMANDS = {
       const border = "-".repeat(text.length + 2);
       return {
         lines: toLines(
-          ` ${border}\n< ${text} >\n ${border}\n   \\\n    \\   __\n      <(o )___\n       ( ._> /\n        \`---'`
+          ` ${border}\n< ${text} >\n ${border}\n   \\\n    \\   __\n        (o )>\n  ______/ /\n  \\_____/\n     | |`
         ),
       };
     },
